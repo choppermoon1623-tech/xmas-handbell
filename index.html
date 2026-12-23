@@ -81,15 +81,14 @@
 }
 
 
-/* このアプリの色：もみの木の夜＋ベルの金 */
+/* クリスマスの夜。番号の色は表紙・持ち手・譜面で共通 */
 [data-theme="dark"]{
-  --bg:#0d2720; --soft:#12322a; --card:#184036; --line:#2b594d; --line2:#4d8071;
-  --ink:#fdf6e3; --sub:#b9d0c6; --dim:#7fa195;
-  --accent:#f4c453; --accent-ink:#2a1c02; --accent-bg:#3d3a1c; --accent-dk:#ffd878; --accent-text:#f4c453;
-  /* 楽譜の紙 */
-  --paper:#fffaf0; --paper-ink:#1f2430; --paper-sub:#565e6c; --paper-line:#d9d0be; --paper-now:#c0392b;
-  /* 1〜6番の色 */
-  --p1:#c0392b; --p2:#a05200; --p3:#2a7a2e; --p4:#1b69ab; --p5:#6a48b8; --p6:#a8327e; --on-p:#ffffff;
+  --bg:#062e31; --soft:#0b393a; --card:#16494a; --line:#42706b; --line2:#73938a;
+  --ink:#fff9e9; --sub:#d4e6df; --dim:#bad4ca;
+  --accent:#ffd379; --accent-ink:#32200e; --accent-bg:#624319; --accent-dk:#ffe8ad; --accent-text:#ffdb8d;
+  --paper:#fffcf5; --paper-ink:#16202c; --paper-sub:#505969; --paper-line:#d5cdbb; --paper-now:#b22b27;
+  --p1:#af2934; --p2:#974c07; --p3:#126b4e; --p4:#195e9d; --p5:#6945a0; --p6:#a02e67; --on-p:#fff;
+  --gold:#ebc27a; --r:16px; --shadow:0 5px 12px #00171652;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -100,139 +99,343 @@ h1,h2{font-family:var(--f-head);line-height:var(--lh-head)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .num{font-variant-numeric:tabular-nums}
-.btn{min-height:var(--tap);min-width:var(--tap);padding:var(--s2) var(--s4);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card);line-height:var(--lh-tight);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);white-space:nowrap}
-.btn:hover{border-color:var(--accent)}
+.btn{min-width:44px;min-height:44px;padding:8px 16px;border:1px solid var(--line2);border-radius:10px;background:var(--card);line-height:1.2;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--accent);background:#205657}
 .btn:active{transform:translateY(1px)}
 .btn[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{background:var(--accent-dk)}
-.p1{--p:var(--p1)}.p2{--p:var(--p2)}.p3{--p:var(--p3)}.p4{--p:var(--p4)}.p5{--p:var(--p5)}.p6{--p:var(--p6)}
+.btn.primary,#rNext{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover,#rNext:hover{background:var(--accent-dk)}
+.p1{--part:var(--p1);--p:var(--part)}.p2{--part:var(--p2);--p:var(--part)}.p3{--part:var(--p3);--p:var(--part)}.p4{--part:var(--p4);--p:var(--part)}.p5{--part:var(--p5);--p:var(--part)}.p6{--part:var(--p6);--p:var(--part)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ---- 表紙・曲えらび ---- */
-.page{max-width:var(--maxw);min-height:100%;margin:0 auto;padding:var(--s6) var(--s5);display:flex;flex-direction:column;justify-content:center;gap:var(--s5)}
-.page h1{font-size:var(--fs-h1)}
-#home h1{font-size:clamp(34px,6vw,var(--fs-display));font-weight:900;color:var(--accent-text)}
-.lead{font-size:var(--fs-lg);color:var(--sub)}
-.lead b{color:var(--ink)}
-.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
-.pick{border:0;border-radius:var(--r);background:var(--p);color:var(--on-p);padding:var(--s4) var(--s3);display:flex;flex-direction:column;align-items:center;gap:var(--s2);box-shadow:var(--shadow);transition:transform .15s var(--ease)}
-.pick:hover{transform:translateY(-3px)}
-.pick:active{transform:translateY(1px)}
-.pick .n{font:900 var(--fs-display)/1 var(--f-head)}
-.pick .w{word-break:keep-all;font-size:var(--fs-lg);font-weight:700;line-height:var(--lh-tight)}
-.foot{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:var(--s5)}
-.foot p{color:var(--sub);flex:1 1 320px}
-.songs{display:grid;gap:var(--s3)}
-.song{display:grid;grid-template-columns:1fr auto auto;gap:var(--s2) var(--s5);align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3) var(--s5);min-height:68px}
-.song:hover{border-color:var(--accent)}
-.song b{font:700 var(--fs-h2)/var(--lh-tight) var(--f-head);display:block}
-.song small{font-size:var(--fs-sm);color:var(--sub)}
-.song .lv{min-width:5em;color:var(--accent-text);font-weight:700}
-.song .who{min-width:12em;font-weight:700}
-.tips{background:var(--soft);border-radius:var(--r);padding:var(--s4) var(--s5);color:var(--sub)}
-.tips b{color:var(--ink)}
-.tips p+p{margin-top:var(--s2)}
-.head{display:flex;gap:var(--s4);align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* ---- 表紙 ---- */
+.page,#bell{background:var(--bg) url("img/snow.webp") center bottom / 100% 100% no-repeat}
+.page{min-height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.3vh,36px);padding:32px 16px}
+.page>div{width:min(100%,960px)}
+#home{padding-block:clamp(44px,7vh,80px) clamp(60px,11vh,140px)}
+#home>div{width:min(100%,clamp(780px,62vw,1080px))}
+.mast{text-align:center;position:relative;isolation:isolate}
+.mast:before{content:"";position:absolute;inset:36% -5% -8%;background:radial-gradient(ellipse 70% 80% at 50% 66%,#032d31db 40%,#032d31c9 67%,transparent 78%);z-index:-1}
+.crest{display:block;height:clamp(94px,15.5vh,175px);max-width:100%;margin:0 auto 5px}
+#home h1{font-size:clamp(42px,4.4vw,84px);font-weight:900;letter-spacing:.04em;line-height:1.24;color:#fff5d7;text-shadow:0 3px 0 #8b5424,0 6px 12px #01191d}
+.lead{margin-top:14px;font-size:clamp(16px,1.24vw,22px);color:var(--ink);text-wrap:balance;line-height:1.7}
+.lead b,.tips b{color:var(--accent-text)}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.35vw,24px)}
+.pick{position:relative;isolation:isolate;overflow:hidden;border:1.5px solid #f6d491;border-radius:var(--r);color:var(--on-p);background:linear-gradient(150deg,#fff6d60f,transparent 40%,#1c01132b),var(--p);padding:10px 4px 14px;min-height:clamp(110px,16vh,170px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 2px #fff8db40,0 3px #583818,var(--shadow);transition:transform .15s var(--ease)}
+.pick:before,.hand:before,.result>div:before{content:"";position:absolute;inset:5px;border:1px solid #ffdf9c82;border-radius:calc(var(--r) - 5px);pointer-events:none}
+.pick:hover{transform:translateY(-3px);border-color:#fff}
+.pick:hover:before{border-color:#ffedc1}
+.pick:active{transform:translateY(2px)}
+.pick .n{display:flex;align-items:center;gap:.26em;font:bold clamp(52px,7.6vh,84px)/1 "Times New Roman",serif;color:#fff7de;text-shadow:0 2px 2px #270a1d52}
+.n:before,.n:after{content:"";width:.13em;height:.13em;background:#ffdf9c;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.pick .w{word-break:keep-all;font-size:clamp(18px,1.52vw,26px);font-weight:700;line-height:1.3}
+.frost{position:absolute;left:-12%;bottom:-30%;height:118%;width:52%;z-index:-1;color:#fff9df;opacity:.13;transform:rotate(15deg);mask-image:linear-gradient(90deg,black 50%,transparent 86%)}
+.foot{display:flex;justify-content:center;gap:18px;padding-top:4px}
+.foot .btn{font-size:clamp(16px,1.26vw,22px);min-height:clamp(50px,6.9vh,72px);border-radius:30px;padding:10px 26px;box-shadow:var(--shadow);gap:10px;border-color:var(--gold);background:#0a3839}
+.foot .icon{color:var(--accent)}
+.foot .btn:hover{color:#142e2c;background:#fff1cb}
+.foot .btn:hover .icon{color:#814713}
 
-/* ---- ベルの画面 ---- */
-#bell{height:100vh;height:100dvh;display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4)}
-.bar .who{display:flex;align-items:center;gap:var(--s3);margin-right:auto;font:700 var(--fs-h2)/1.2 var(--f-head)}
-.badge{background:var(--p);color:var(--on-p);border-radius:var(--r-pill);width:44px;height:44px;display:grid;place-items:center;font:900 26px/1 var(--f-head)}
-.hands{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);padding:0 var(--s4) var(--s4)}
-.hand{position:relative;overflow:hidden;min-width:0;border:2px solid var(--line);border-radius:var(--r);background:var(--soft);padding:var(--s3);display:flex;flex-direction:column;align-items:center;gap:var(--s2);touch-action:none;user-select:none;-webkit-user-select:none}
-.hand .side{font-size:var(--fs-lg);font-weight:700;color:var(--sub);line-height:var(--lh-tight)}
-.hand .name{font:900 clamp(34px,8vh,72px)/1.1 var(--f-head)}
-.hand svg{flex:1;min-height:0;width:100%;overflow:visible}
-.hand .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);align-items:center;color:var(--sub);line-height:var(--lh-tight)}
-kbd{font:700 var(--fs-lg)/1 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--line2);border-bottom-width:4px;border-radius:var(--r-sm);padding:var(--s3) var(--s4);white-space:nowrap}
-.hand.on{border-color:var(--accent);background:var(--card)}
-.hand.on kbd{border-bottom-width:1px;background:var(--accent);color:var(--accent-ink)}
-.bellg{transform-origin:100px 250px}
-.wave{fill:none;stroke:var(--accent);stroke-width:4;opacity:0;transform-origin:100px 78px}
-.hand.r0 .bellg{animation:sw0 .7s var(--ease)} .hand.r1 .bellg{animation:sw1 .7s var(--ease)}
-.hand.r0 .wave{animation:wv0 .8s ease-out} .hand.r1 .wave{animation:wv1 .8s ease-out}
-.hand .wave+.wave{animation-delay:.12s!important}
-@keyframes sw0{18%{transform:rotate(var(--sw))}55%{transform:rotate(calc(var(--sw)*-.3))}}
-@keyframes sw1{18%{transform:rotate(var(--sw))}55%{transform:rotate(calc(var(--sw)*-.3))}}
-@keyframes wv0{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
-@keyframes wv1{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+/* ---- 曲えらび ---- */
+#songs{padding-block:clamp(14px,3vh,40px);gap:clamp(12px,2vh,24px);background-image:linear-gradient(#021f2466,#021f2466),url("img/snow.webp")}
+.head,.mine,.tips,.song{background:#082f32}
+.head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:16px;padding:8px 12px 8px 20px}
+.head h1{font-size:clamp(24px,2.2vw,34px);color:#fff3ce;display:flex;align-items:center;gap:14px}
+.head h1:before{content:"";width:20px;height:28px;background:var(--gold);clip-path:polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%)}
+.mine{flex-wrap:wrap;justify-content:center;border-radius:12px;padding:6px}.mine>span{color:var(--ink);margin-right:8px}.mine .seg{flex-wrap:wrap}
+.mine .btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.songs{display:grid;gap:clamp(8px,1.4vh,16px)}
+.song{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:4px 20px;align-items:center;text-align:left;background:linear-gradient(110deg,#17494a,#0a3437 68%);border:1px solid #74928b;border-radius:14px;padding:clamp(7px,1.4vh,18px) 22px clamp(7px,1.4vh,18px) 16px;min-height:66px;box-shadow:var(--shadow)}
+.song:hover{border-color:var(--accent);background:#1d5150}
+.song:after{content:"";width:9px;height:9px;border:solid var(--gold);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.songArt{width:54px;height:54px}
+.song b{font:700 clamp(20px,1.6vw,26px)/1.3 var(--f-head);display:block}
+.song small{font-size:var(--fs-sm);color:var(--sub);line-height:1.4;display:block;margin-top:3px}
+.song .lv{min-width:5.5em;color:var(--accent-text);font-weight:700}
+.song .who{min-width:13em;border-left:1px solid var(--line2);padding-left:20px;font-weight:700}
+.tips{border-radius:12px;padding:12px 20px;color:var(--sub);line-height:1.6;border-left:3px solid var(--gold)}
+.tips p+p{margin-top:4px}
+.tips p{text-wrap:pretty}
+#soloTips p{text-wrap:balance}
+@media(min-width:851px) and (max-height:720px){
+  #home{padding-block:42px 48px;gap:17px}
+  .lead{margin-top:10px}
+  #songs{gap:9px;padding-block:10px}
+  .song{padding-block:6px}
+  .songs{gap:7px}
+  .tips{padding-block:8px;font-size:15px}
+  .head{padding-block:4px}
+}
 
-/* ---- 楽譜の画面 ---- */
-#score{height:100vh;height:100dvh;display:flex;flex-direction:column}
-.garland{display:block;width:100%;height:40px;flex:none}
-.garland.top{position:absolute;left:0;top:0}
-.garland path{fill:none;stroke:var(--line2);stroke-width:2}
-.garland circle{fill:var(--card);stroke:var(--line2);stroke-width:2}
-.garland circle.lit{fill:var(--accent);stroke:var(--accent-dk)}
-.sheet{flex:1;min-height:0;display:grid;grid-template-columns:clamp(150px,19vw,420px) 1fr;margin:0 var(--s4);background:var(--paper);color:var(--paper-ink);border-radius:var(--r);overflow:hidden;position:relative}
+/* ---- 両手のベル ---- */
+#bell{height:100vh;height:100dvh;display:flex;flex-direction:column;--edge:clamp(12px,2vw,36px)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px var(--edge);background:#052c30e8}
+.bar .who{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 var(--fs-h2)/1.2 var(--f-head)}
+.badge{background:var(--p);color:var(--on-p);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font:900 26px/1 var(--f-head)}
+#myNo{border:2px solid var(--gold)}
+.hands{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--edge);padding:12px var(--edge) var(--edge)}
+.hand{position:relative;overflow:hidden;min-width:0;min-height:44px;border:2px solid #bf9e62;border-radius:var(--r);background:radial-gradient(ellipse at center,#215354ed,#092e32f7 83%);color:var(--ink);padding:clamp(16px,3vh,36px) 12px;display:flex;flex-direction:column;align-items:center;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.hand:before{inset:7px;border-color:#ecce855c}
+.hand .side{display:flex;align-items:center;gap:14px;font-size:clamp(20px,2.9vh,32px);font-weight:700;color:var(--accent-text);line-height:1.3}
+.side:before,.side:after{content:"";width:2em;height:1px;background:var(--gold)}
+.hand .name{font:900 clamp(34px,8vh,82px)/1.12 var(--f-head);color:var(--ink)}
+.hand svg{flex:1;min-height:0;width:100%;overflow:visible;margin:6px 0}
+.hand .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center;color:var(--sub);line-height:1.2}
+kbd{font:700 clamp(18px,1.55vw,28px)/1.1 var(--f-body);color:#143334;background:#fff5dd;border:1px solid #fcdf96;border-bottom:5px solid #c49c67;border-radius:10px;padding:12px 20px;white-space:nowrap}
+.hand.on{border-color:#ffdc78;box-shadow:inset 0 0 0 6px #ffce69;background:radial-gradient(ellipse at center,#625025,#123d39 78%)}
+.hand.on kbd{background:var(--accent);border-color:#e6a43b;color:var(--accent-ink);transform:translateY(3px)}
+.bellg{transform-origin:100px 240px}
+.wave{opacity:0;transform-origin:100px 88px}
+.hand.r0 .bellg{animation:sw0 .62s var(--ease)} .hand.r1 .bellg{animation:sw1 .62s var(--ease)}
+.hand.r0 .wave{animation:wv0 .59s ease-out} .hand.r1 .wave{animation:wv1 .59s ease-out}
+.hand .wave+.wave{animation-delay:.07s}
+@keyframes sw0{18%{transform:rotate(calc(var(--sw)*.75))}55%{transform:rotate(calc(var(--sw)*-.22))}}
+@keyframes sw1{18%{transform:rotate(calc(var(--sw)*.75))}55%{transform:rotate(calc(var(--sw)*-.22))}}
+@keyframes wv0{0%{opacity:1;transform:scale(.64)}100%{opacity:0;transform:scale(1.38)}}
+@keyframes wv1{0%{opacity:1;transform:scale(.64)}100%{opacity:0;transform:scale(1.38)}}
+
+/* ---- 電飾・楽譜 ---- */
+#score{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#062c30}
+.garland{display:block;width:100%;height:40px;flex:none;pointer-events:none}
+.garland.top{position:absolute;left:0;top:0;height:clamp(42px,7vh,76px)}
+.garland path{fill:none;stroke:#ac9665;stroke-width:1.6}
+.garland circle{fill:#23484a;stroke:#9f9e80;stroke-width:1.6}
+.garland circle.lit{fill:#fff1b3;stroke:#f9b947;stroke-width:3}
+#homeLights circle{fill:#fff3b9;stroke:#ffc861;filter:drop-shadow(0 0 5px #ffb632)}
+#homeLights circle:nth-of-type(3n+2){fill:#ff8461;stroke:#e55038;filter:drop-shadow(0 0 5px #ff6342)}
+.sheet{flex:1;min-height:442px;display:grid;grid-template-columns:clamp(180px,18vw,420px) 1fr;margin:0 14px;background:var(--paper);color:var(--paper-ink);border-radius:12px;overflow:hidden;position:relative}
 .labels{border-right:2px solid var(--paper-line);display:flex;flex-direction:column;position:relative;z-index:2;background:var(--paper)}
 .labels svg{display:block;width:100%;flex:none}
-.lab{flex:none;border:0;border-top:1px solid var(--paper-line);background:none;color:var(--paper-ink);display:flex;align-items:center;gap:var(--s2);padding:0 var(--s2);width:100%;text-align:left;line-height:1.15}
-.lab .badge{flex:none;width:clamp(44px,3.2vw,72px);height:clamp(44px,3.2vw,72px);font-size:clamp(26px,2vw,44px)}
+.lab{flex:none;min-height:44px;border:0;border-top:1px solid var(--paper-line);background:none;color:var(--paper-ink);display:flex;align-items:center;gap:8px;padding:0 8px;width:100%;text-align:left;line-height:1.15}
+.lab:focus-visible{outline:3px solid #cf830e;outline-offset:-3px}
+.lab .badge{flex:none;width:clamp(40px,3.2vw,72px);height:clamp(40px,3.2vw,72px);font-size:clamp(26px,2vw,44px)}
 .lab .bells{flex:1;min-width:0;font-size:clamp(14px,1.4vw,30px);font-weight:700;white-space:nowrap}
 .lab .bells span{display:block}
 .lab .bells i{font-style:normal;color:var(--paper-sub);font-weight:400;margin-right:.35em}
-.lab .spk{width:28px;height:28px;flex:none;color:var(--paper-line)}
+.lab .spk{width:26px;height:26px;flex:none;color:#78828a}
 .lab:hover .spk{color:var(--paper-sub)}
+.lab.rest .badge{background:var(--paper);border:2px solid var(--p);color:var(--p)}
+.lab.rest .bells{color:var(--paper-sub)}
 .lab[aria-pressed=true]{background:var(--p)}
 .lab[aria-pressed=true],.lab[aria-pressed=true] .bells i{color:var(--on-p)}
 .lab[aria-pressed=true] .spk{color:var(--on-p)}
 .lab[aria-pressed=true] .badge{background:var(--on-p);color:var(--p)}
-.lab.rest .badge,.lab.rest .bells{opacity:.45}
 .view{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y}
 .strip{overflow:visible;position:absolute;left:0;top:0;will-change:transform;display:block}
 .strip text{font-family:var(--f-body)}
-.now{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--paper-now);opacity:.75;pointer-events:none}
-.count{position:absolute;left:0;top:0;bottom:0;width:20%;display:grid;place-items:center;pointer-events:none;font:900 min(26vh,15vw)/1 var(--f-head);color:var(--paper-now)}
+@media(min-width:1100px){.strip>text{font-size:clamp(14px,3.05vh,30px)}}
+.strip>text,.strip>g:not(.chip)>text{paint-order:stroke fill;stroke:var(--paper);stroke-width:3px}
+.now{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--paper-now);opacity:.78;pointer-events:none}
+.count{position:absolute;left:0;top:0;bottom:0;width:20%;display:grid;place-items:center;pointer-events:none;font:900 min(26vh,15vw)/1 var(--f-head);color:var(--paper-now);-webkit-text-stroke:6px var(--paper);paint-order:stroke fill}
 .stf{stroke:var(--paper-ink);stroke-width:1.4}
 .chip rect{fill:var(--p);stroke:var(--p);stroke-width:3}
 .chip text{fill:var(--on-p);font-weight:700;text-anchor:middle;dominant-baseline:central}
 .chip.L rect{fill:var(--paper)} .chip.L text{fill:var(--p)}
+.out,.chip.other{--p:color-mix(in srgb,var(--part) 38%,#575e68)}
+.chip:is(.out,.other) rect{stroke-width:1.5}
+.chip:is(.out,.other)>*{transform-box:fill-box;transform-origin:center;transform:scale(.8)}
+.chip:is(.out,.other).L rect{stroke-dasharray:4 2}
+.strip .out:not(.chip) text,.strip text.out{fill:var(--paper-sub)}
 .chip.hit rect{stroke:var(--paper-ink);stroke-width:6}
-.out{opacity:.22}
-.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s3) var(--s4)}
-.ctrl .btn{padding-inline:var(--s3)}
-.grp{display:flex;align-items:center;gap:var(--s2)}
+.chip.good rect{fill:#f4c453;stroke:#8a5a00}.chip.good text{fill:#2a1c02}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px}
+.ctrl .btn{padding-inline:12px}
+.grp{display:flex;align-items:center;gap:8px}
 .grp>span{color:var(--sub);font-size:var(--fs-sm);white-space:nowrap}
-.seg{display:flex;gap:var(--s2)}
+.seg{display:flex;gap:8px}
 .ctrl .tempo{min-width:4em;text-align:center;font-weight:700;color:var(--ink);font-size:var(--fs)}
 .ctrl .btn.primary{margin-left:auto;min-width:128px;min-height:52px;font-size:var(--fs-lg)}
 .ctrl svg{width:20px;height:20px;flex:none}
 .titlebar{position:absolute;z-index:3}
-@media (max-width:700px){
-  .page{padding:var(--s5) var(--s4)}
-  .numbers{gap:var(--s3)}
-  .pick{padding:var(--s3) var(--s2)}
-  .pick .w{font-size:var(--fs)}
-  .song{grid-template-columns:1fr auto;padding:var(--s3) var(--s4)}
-  .song .who{grid-row:2;grid-column:1/-1}
-  .sheet{grid-template-columns:104px 1fr;margin:0 var(--s2)}
-  .lab .spk{display:none}
-  .lab{padding:0 var(--s1);gap:var(--s1)}
-  .lab .badge{width:30px;height:30px;font-size:18px}
-  .lab .bells i{display:none}
-  .hands{gap:var(--s2);padding:0 var(--s2) var(--s2)}
-  .hand .name{font-size:32px}
-  kbd{font-size:var(--fs);padding:var(--s2) var(--s3)}
-  .fs{display:none}
+.tally{position:absolute;right:12px;top:6px;z-index:3;background:var(--paper);border:1px solid var(--paper-line);border-radius:99px;padding:2px 12px;font-weight:700}
+.result{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#052326aa}
+.result>div{position:relative;background:#093638;color:var(--ink);border:2px solid var(--gold);border-radius:var(--r);padding:20px 36px 32px;text-align:center;display:grid;gap:12px;max-width:95%}
+.result .crest{height:86px;margin-bottom:-4px}
+.result strong{font:900 clamp(28px,3.2vw,54px)/1.3 var(--f-head);color:var(--accent-text);display:block;margin-bottom:10px}
+.result .seg{justify-content:center;margin-top:8px}
+@media(max-width:1450px){
+  .ctrl{gap:8px;padding-inline:12px}
+  .ctrl .btn{padding-inline:9px}
+  .ctrl .seg,.ctrl .grp{gap:5px}
 }
-@media (max-height:620px){.ctrl{padding-block:var(--s2)}.garland{height:26px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+@media(max-width:1310px){
+  .ctrl{gap:6px;font-size:15px}
+  .ctrl .btn{padding-inline:7px}
+  .ctrl .btn.primary{min-width:115px;font-size:17px}
+}
+@media(max-height:620px){.ctrl{padding-block:8px}.garland{height:26px}}
+
+@media(max-width:850px){
+  .page,#bell{background-size:auto 100%;background-position:center bottom}
+  #home{padding-inline:14px}
+  .mast:before{inset:32% 0 -5%;background:linear-gradient(transparent,#042e31dc 40%,#042e31e0 95%,transparent)}
+  .lead{max-width:30em;margin-inline:auto}
+  .song{grid-template-columns:auto 1fr auto auto;gap:4px 12px;padding:10px 14px}
+  .songArt{grid-row:1/3;width:44px;height:44px}
+  .song .who{grid-row:2;grid-column:2/4;padding:0;border:none;font-size:14px}
+  .song:after{grid-column:4;grid-row:1/3}
+  .head{justify-content:center;padding:10px}
+  .mine .seg{justify-content:center}
+  .hand .name{font-size:clamp(28px,6vw,44px)}
+  kbd{padding:10px 12px;font-size:16px}
+  .lab .spk{display:none}
+  .sheet{grid-template-columns:146px 1fr;margin:0 8px}
+  .lab{padding:0 4px;gap:4px}
+  .lab .badge{width:30px;height:30px;font-size:18px}
+  .lab .bells i{margin-right:2px}
+}
+@media(max-width:700px){
+  #home,#songs,#bell{background-size:100% 100%,auto 100%;background-position:center bottom}
+  #home,#bell{background-image:linear-gradient(#042e3100,#042e3100),url("img/snow.webp")}
+  #home h1{font-size:clamp(25px,6.8vw,41px);letter-spacing:0}
+  .numbers{gap:12px}
+  .pick{min-height:100px}
+  .pick .w{font-size:15px}
+  .foot{gap:10px}
+  .foot .btn{padding:10px 14px;font-size:15px;gap:6px}
+  .head h1:before{display:none}
+  .song b{font-size:18px}
+  .song .lv{min-width:0;font-size:14px}
+  .song small{font-size:14px}
+  .songArt{width:34px;height:34px}
+  .song{gap:5px 8px;padding-inline:9px}
+  .song:after{display:none}
+  .mine .seg{gap:5px}
+  .mine .btn{padding-inline:9px}
+  .tips{font-size:15px;padding:10px}
+  .sheet{grid-template-columns:106px 1fr;margin-inline:5px}
+  .lab .bells i,.fs{display:none}
+  .hands{gap:8px;padding:8px}
+  .hand{padding-inline:4px}
+  .side:before,.side:after{width:1em}
+  .hand .keys{flex-direction:column;gap:6px}
+  .hand svg{margin:0;width:112%}
+  .hand .bellg{transform-origin:100px 211px;--sw:12deg}
+  .hand[data-h="1"] .bellg{--sw:-12deg}
+  .ctrl{padding:8px 6px;gap:6px}
+  .ctrl .btn,.grp>span,.ctrl .tempo{font-size:14px}
+  .ctrl .btn{padding-inline:5px}
+  .ctrl .btn.primary{min-width:108px;min-height:44px;font-size:16px}
+  .ctrl .grp,.ctrl .seg{gap:4px}
+  .tally{right:4px;top:4px;padding:2px 6px;font-size:14px}
+  .result>div{padding:16px 12px 24px;text-wrap:balance}
+  .result .btn{padding-inline:8px;font-size:14px}
+}
+@media(max-width:580px){
+  .page{padding-inline:10px}
+  #home{background:linear-gradient(#033436 0%,transparent 45%) center bottom/100% 35% no-repeat,#033436 url("img/snow.webp") center bottom/100% 35% no-repeat}
+  #home{gap:18px;padding-block:46px 70px}
+  .lead{font-size:15px;max-width:23em}
+  .crest{height:clamp(78px,13vh,118px)}
+  .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick{padding-block:8px 12px;min-height:clamp(84px,12vh,114px)}
+  .pick .n{font-size:clamp(37px,5.5vh,50px)}
+  .pick .w{font-size:clamp(14px,4vw,18px)}
+  .foot{flex-wrap:wrap}
+  .foot .btn{padding:8px 10px;font-size:14px;min-height:46px}
+  .foot .icon{width:19px}
+  .hand .name{font-size:clamp(26px,7.4vw,36px)}
+  #songs{gap:10px;padding-block:12px}
+  .head{gap:6px;padding:5px}
+  .head h1{font-size:22px}
+  .mine{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+  .mine .seg{display:contents}
+  .mine>span{grid-column:1/4;text-align:right}
+  .mine .btn:first-child{grid-column:4/7}
+  .mine .btn{padding-inline:3px}
+  .songs{gap:7px}
+  .song{grid-template-columns:40px auto 1fr;gap:3px 10px;padding:7px 10px}
+  .songArt{width:40px;height:40px}
+  .songArt+span{grid-column:2/4}
+  .song small{margin:0;font-family:Arial,var(--f-body);letter-spacing:0;text-wrap:balance}
+  .song .lv,.song .who{grid-row:2;grid-column:auto;line-height:1.4}
+  .song .who{min-width:0}
+  .tips{padding:7px 10px;line-height:1.5}
+  .ctrl{gap:6px 4px}
+  .ctrl .grp,.ctrl .seg{gap:3px}
+  .ctrl .btn{padding-inline:4px;letter-spacing:0}
+  .ctrl .grp>span{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pick:hover,.pick:active,.btn:active,.hand.on kbd{transform:none}
+}
 </style>
 </head>
 <body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="brass">
+      <stop stop-color="#99511b"/><stop offset=".075" stop-color="#e39a30"/><stop offset=".19" stop-color="#ffdd78"/>
+      <stop offset=".27" stop-color="#fff5bd"/><stop offset=".39" stop-color="#ffda71"/><stop offset=".58" stop-color="#edac36"/>
+      <stop offset=".76" stop-color="#b96318"/><stop offset=".86" stop-color="#844013"/><stop offset="1" stop-color="#ffc75c"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#e09536"/><stop offset=".32" stop-color="#fffcd3"/><stop offset=".69" stop-color="#ffcb5d"/><stop offset="1" stop-color="#ffe8a4"/>
+    </linearGradient>
+    <linearGradient id="bowl" x2="0" y2="1"><stop stop-color="#743414"/><stop offset=".38" stop-color="#3f1c12"/><stop offset="1" stop-color="#a25518"/></linearGradient>
+    <radialGradient id="bead" cx=".33" cy=".25" r=".82"><stop stop-color="#ffffde"/><stop offset=".4" stop-color="#ffde79"/><stop offset=".78" stop-color="#b9691d"/><stop offset="1" stop-color="#754217"/></radialGradient>
+    <path id="glint" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11" fill="currentColor"/>
+    <path id="iceRay" d="M0 0V-43M-10-34 0-24 10-34M-7-39 0-32 7-39M-12-22 0-10 12-22M-12-16 0-10 12-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="crystal">
+      <use href="#iceRay"/><use href="#iceRay" transform="rotate(60)"/><use href="#iceRay" transform="rotate(120)"/>
+      <use href="#iceRay" transform="rotate(180)"/><use href="#iceRay" transform="rotate(240)"/><use href="#iceRay" transform="rotate(300)"/>
+    </g>
+    <g id="chime">
+      <path d="M-6 5V-1a6 6 0 1 1 12 0v6" fill="none" stroke="#ffc565" stroke-width="3"/>
+      <path d="M-30 44C-17 28-27 1 0 1S17 28 30 44Z" fill="url(#brass)" stroke="#e8ac4c"/>
+      <path d="M-23 30Q0 25 23 30M-24 33Q0 28 24 33" stroke="#884310" fill="none" opacity=".65"/>
+      <path d="M-11 11L-15 25" stroke="#fffbd7" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cy="45" rx="32" ry="8.5" fill="url(#bowl)" stroke="url(#edge)" stroke-width="4"/>
+      <circle cy="49" r="7" fill="url(#bead)"/>
+      <use href="#glint" transform="translate(-20 14) scale(.65)" color="#fff8df"/>
+    </g>
+    <g id="ribbon">
+      <path d="M0 0Q-24-4-44 13T-82 22L-67 31-74 41Q-56 45-33 23T0 9" fill="#ad1a23"/>
+      <path d="M-82 22Q-63 29-44 13T0 0Q-24-3-41 18T-67 31" fill="#f34332"/>
+      <path d="M0 1C-55-37-61-12-54 8Q-48 17 0 9Z" fill="#e7372a"/>
+      <path d="M-54 5C-53-4-28-4 0 7Q-51 21-54 5" fill="#8b1920"/>
+      <path d="M-53-7Q-44-20-9 0Q-45-14-53-7" fill="#ff9872"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q-68 10-137-15" stroke="#d4a553" stroke-width="1.5" fill="none"/>
+      <path d="M-50 2Q-79-23-106-20Q-94-3-50 2M-65 2Q-97 0-117 18Q-84 21-65 2M-94-4Q-122-24-143-18Q-128-4-94-4M-101-4Q-129-6-143 6Q-120 12-101-4" fill="#4a9473"/>
+      <path d="M-53 3L-99-17M-74 5L-112 16M-94-4L-135-16M-104-3L-136 5" stroke="#c1c48e" fill="none"/>
+      <g fill="#ef4934"><circle cx="-98" cy="-3" r="5"/><circle cx="-107" cy="1" r="4"/><circle cx="-98" cy="6" r="4"/></g>
+    </g>
+    <g id="finial" color="#ffd278">
+      <use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/>
+      <path d="M-154-4H-227M154-4H227" fill="none" stroke="#f0c477"/>
+      <use href="#glint" x="-158" y="-4"/><use href="#glint" x="158" y="-4"/>
+      <use href="#glint" transform="translate(-127 23) scale(.55)"/><use href="#glint" transform="translate(127 23) scale(.55)"/>
+      <use href="#glint" transform="translate(-75 -31) scale(.75)"/><use href="#glint" transform="translate(75 -31) scale(.75)"/>
+      <use href="#ribbon" transform="translate(0 -28) rotate(-10)"/><use href="#ribbon" transform="translate(0 -28) scale(-1 1) rotate(-10)"/>
+      <use href="#chime" transform="translate(12 -21) rotate(-27)"/>
+      <use href="#chime" transform="translate(-11 -21) rotate(27)"/>
+      <rect x="-10" y="-34" width="20" height="19" rx="6" fill="#bc201f"/>
+      <rect x="-8" y="-35" width="15" height="16" rx="5" fill="#f54a2f"/>
+      <use href="#glint" x="-5" y="-33" transform="translate(-3 -19) scale(.44)" color="#fff"/>
+    </g>
+    <g id="tune0"><use href="#chime" transform="translate(32 14) rotate(19) scale(.7)"/></g>
+    <g id="tune1"><path d="M30 6 35 23 48 13 39 26 55 30 39 34 48 47 35 37 30 55 25 37 12 47 21 34 5 30 21 26 12 13 25 23Z" fill="url(#edge)"/><path d="M30 14V46M15 30H45" stroke="#bd691c"/></g>
+    <g id="tune2" color="#fff4c0"><path d="M33 9A21 21 0 1 0 51 37A19 19 0 0 1 33 9" fill="url(#edge)"/><use href="#glint" x="41" y="21"/></g>
+    <g id="tune3"><path fill="none" stroke="#ffcb71" stroke-width="3" d="M30 21C5 16 22-1 30 21C55 16 38-1 30 21"/><path fill="#ea5141" d="M12 20H48V28H46V49H14V28H12Z"/><path fill="#90251d" d="M14 28H46V31H14Z"/><path fill="url(#edge)" d="M26 20H34V49H26Z"/></g>
+    <g id="tune4" color="#ffda78"><path stroke="#e7b560" stroke-width="5" d="M30 43V52"/><path fill="#78c095" d="M30 11 17 27H22L13 37H19L10 47H50L41 37H47L38 27H43Z"/><use href="#glint" x="30" y="12"/><path d="M21 29L37 24M18 40L40 33" stroke="#ffd488" stroke-width="2"/></g>
+  </defs>
+</svg>
 
 <main id="home" class="page">
   <svg class="garland top" id="homeLights" aria-hidden="true"></svg>
-  <div>
+  <div class="mast">
+    <svg class="crest" viewBox="-230 -52 460 102" aria-hidden="true"><use href="#finial"/></svg>
     <h1>クリスマス ハンドベル</h1>
     <p class="lead">自分の番号を選ぶと、<b>左手と右手に1つずつ</b>ベルを持てます。どの曲でも、持つベルは同じです。</p>
   </div>
   <div class="numbers" id="numbers"></div>
   <div class="foot">
-    <p>先生は、こちらから大きな画面に楽譜をうつします。</p>
-    <button class="btn" id="toSongs">楽譜をうつす（先生用）</button>
+    <button class="btn" id="toSolo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M18 12V3l4 1.5"/><ellipse cx="16.5" cy="12" rx="1.8" ry="1.3" fill="currentColor"/></svg>一人で演奏する</button>
+    <button class="btn" id="toSongs"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10M7 8h10M7 12h7"/></svg>楽譜をうつす（先生用）</button>
   </div>
 </main>
 
@@ -241,8 +444,10 @@ kbd{font:700 var(--fs-lg)/1 var(--f-body);color:var(--ink);background:var(--card
     <h1>演奏する曲を選ぶ</h1>
     <button class="btn" id="songsBack">番号を選ぶ画面にもどる</button>
   </div>
+  <div class="grp mine" id="soloPick" hidden><span>自分が鳴らすベル</span><div class="seg" id="soloSeg"></div></div>
   <div class="songs" id="songList"></div>
-  <div class="tips">
+  <div class="tips" id="soloTips" hidden></div>
+  <div class="tips" id="classTips">
     <p><b>チームで：</b>1〜6番を1人ずつ、6人で1チーム。<b>クラス全員で：</b>同じ番号を何人で持ってもかまいません（30人なら5人ずつ）。</p>
     <p><b>人数が足りないとき：</b>楽譜の左にある番号を押すと、そのベルをこの画面が代わりに鳴らします。</p>
   </div>
@@ -262,12 +467,15 @@ kbd{font:700 var(--fs-lg)/1 var(--f-body);color:var(--ink);background:var(--card
   <div class="sheet" id="sheet">
     <div class="labels" id="labels"></div>
     <div class="view" id="view"><div class="now" id="now"></div><svg class="strip" id="strip"></svg><div class="count num" id="count" aria-live="off"></div></div>
+    <div class="tally num" id="tally" hidden></div>
+    <div class="result" id="result" role="status" hidden></div>
   </div>
   <div class="ctrl">
     <button class="btn" id="scoreBack">曲を選ぶ</button>
     <div class="grp"><span>練習する所</span><div class="seg" id="secs"></div></div>
     <div class="grp"><span>速さ</span><button class="btn" id="slower" aria-label="おそくする">−</button><span class="tempo num" id="tempo"></span><button class="btn" id="faster" aria-label="速くする">＋</button></div>
-    <div class="seg" role="group" aria-label="鳴らす音"><button class="btn" id="mMel">メロディ</button><button class="btn" id="mAll">和音も</button></div>
+    <div class="seg" id="waitSeg" role="group" aria-label="進み方" hidden><button class="btn" id="wOn" title="正しいベルを鳴らすまで、楽譜が止まって待つ">待ってくれる</button><button class="btn" id="wOff" title="伴奏に合わせて、止まらずに進む">止まらず</button></div>
+    <div class="seg" id="partSeg" role="group" aria-label="鳴らす音"><button class="btn" id="mMel">メロディ</button><button class="btn" id="mAll">和音も</button></div>
     <button class="btn" id="acc">伴奏</button>
     <button class="btn" id="demo" title="6つの番号をぜんぶ画面が鳴らす">お手本</button>
     <button class="btn fs" data-fs>全画面</button>
@@ -398,7 +606,7 @@ document.addEventListener('fullscreenchange',()=>document.querySelectorAll('[dat
 
 /* ===== 生徒：ベル ===== */
 $('numbers').innerHTML=[1,2,3,4,5,6].map(n=>{const [l,r]=BELLS.slice(n*2-2,n*2);
-  return `<button class="pick p${n}" data-n="${n}"><span class="n">${n}</span><span class="w">${l.name}・<wbr>${r.name}</span></button>`}).join('');
+  return `<button class="pick p${n}" data-n="${n}"><svg class="frost" viewBox="-45 -45 90 90" aria-hidden="true"><use href="#crystal"/></svg><span class="n">${n}</span><span class="w">${l.name}・<wbr>${r.name}</span></button>`}).join('');
 $('numbers').onclick=e=>{const b=e.target.closest('.pick');if(b)openBell(+b.dataset.n);};
 let mine=[];
 function openBell(n){
@@ -409,15 +617,44 @@ function openBell(n){
     return `<button class="hand p${n}" data-h="${h}" style="--sw:${h?-24:24}deg" aria-label="${h?'右手':'左手'} ${b.name}">
     <span class="side">${h?'右手':'左手'}</span><span class="name">${b.name}</span>
     <svg viewBox="0 0 200 260" aria-hidden="true"><g transform="translate(${100-100*k} ${250-250*k}) scale(${k})">
-      <circle class="wave" cx="100" cy="78" r="80"/><circle class="wave" cx="100" cy="78" r="80"/>
+      <g color="#fff1ae">
+        <use href="#glint" transform="translate(15 104) scale(.8)"/>
+        <use href="#glint" transform="translate(175 70) scale(1.12)"/>
+        <use href="#glint" transform="translate(167 139) scale(.5)"/>
+        <use href="#glint" transform="translate(39 158) scale(.45)"/>
+        <use href="#glint" transform="translate(27 78) scale(.36)"/>
+      </g>
+      <g class="wave" fill="none" stroke="#ffd376" stroke-width="2.5">
+        <circle cx="100" cy="88" r="92"/><circle cx="100" cy="88" r="100" stroke-width="1"/>
+      </g>
+      <g class="wave" stroke="#ffffce" stroke-width="3" stroke-linecap="round" color="#ffdb70">
+        <path d="M4 43l-16-8M-6 74l-24-3M-3 111l-19 6M196 43l16-8M206 74l24-3M203 111l19 6"/>
+        <use href="#glint" x="-2" y="151"/><use href="#glint" x="202" y="151"/>
+      </g>
       <g class="bellg">
-        <path d="M88 168 C70 190 72 246 100 248 C128 246 130 190 112 168" fill="none" stroke="var(--p)" stroke-width="15" stroke-linecap="round"/>
-        <rect x="80" y="152" width="40" height="18" rx="6" fill="var(--p)"/>
-        <path d="M30 22 C46 34 48 66 56 100 C62 128 74 150 100 152 C126 150 138 128 144 100 C152 66 154 34 170 22 Z" fill="#e3ab35"/>
-        <path d="M122 24 C118 70 116 120 104 151 C126 149 138 128 144 100 C152 66 154 34 170 22 Z" fill="#b97d17"/>
-        <path d="M52 30 C62 48 62 82 70 108" fill="none" stroke="#fff0bd" stroke-width="7" stroke-linecap="round"/>
-        <ellipse cx="100" cy="22" rx="72" ry="13" fill="#f7d57c"/><ellipse cx="100" cy="23" rx="60" ry="9" fill="#6b4408"/>
-        <circle cx="${h?82:118}" cy="22" r="10" fill="#fdf6e3"/>
+        <g fill="none" stroke-linecap="round">
+          <defs><path id="grip${h}" d="M87 161C70 191 74 243 100 243S130 191 113 161"/></defs>
+          <use href="#grip${h}" stroke="url(#edge)" stroke-width="20"/>
+          <use href="#grip${h}" stroke="var(--p)" stroke-width="17"/>
+          <use href="#grip${h}" stroke="#160d14" stroke-opacity=".29" stroke-width="7" x="2"/>
+          <path d="M80 183Q74 229 95 238M115 183Q120 213 111 227" stroke="#fff" stroke-opacity=".52" stroke-width="2"/>
+        </g>
+        <rect x="81" y="144" width="38" height="28" rx="5" fill="url(#brass)"/>
+        <rect x="68" y="152" width="64" height="13" rx="6" fill="var(--p)" stroke="url(#edge)" stroke-width="2"/>
+        <path d="M76 156H91" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 26Q46 48 51 94C55 137 76 151 100 151S145 137 149 94Q154 48 176 26Z" fill="url(#brass)" stroke="url(#edge)" stroke-width="1.4"/>
+        <path d="M34 36Q57 55 62 99Q65 133 87 147Q58 135 54 96Q49 56 34 36M124 40L140 36Q128 65 127 105Q126 142 104 150Q119 138 121 104Z" fill="#7e390e" opacity=".28"/>
+        <path d="M52 37Q72 58 73 102Q74 128 86 140Q68 126 67 104Q61 52 52 37" fill="#fffad9" opacity=".87"/>
+        <path d="M154 54Q143 70 141 100Q137 132 123 138Q136 118 137 96Q139 69 154 54" fill="#ffd25b"/>
+        <path d="M43 58Q100 74 157 58M45 64Q100 80 155 64M56 115Q100 127 144 115M58 120Q100 132 142 120" fill="none" stroke="#895017" stroke-width="1.5"/>
+        <path d="M44 60Q100 76 156 60M57 117Q100 129 143 117" fill="none" stroke="#ffefa3" stroke-width="1.7"/>
+        <use href="#crystal" transform="translate(100 97) scale(.48)" color="#ad6019"/>
+        <use href="#crystal" transform="translate(100 96) scale(.48)" color="#fff1a6"/>
+        <ellipse cx="100" cy="28" rx="78" ry="20" fill="url(#brass)" stroke="url(#edge)" stroke-width="2"/>
+        <ellipse cx="100" cy="25" rx="77" ry="17.5" fill="url(#bowl)" stroke="url(#edge)" stroke-width="4"/>
+        <path d="M100 38L${h?82:118} 23" stroke="#372010" stroke-width="6"/>
+        <circle cx="${h?82:118}" cy="22" r="12.5" fill="url(#bead)"/>
+        <use href="#glint" transform="translate(51 40) scale(1.36)" color="#fffbe2"/>
       </g></g></svg>
     <span class="keys">${h?'<kbd>Enter</kbd>か<kbd>右 Shift</kbd>':'<kbd>左 Shift</kbd>か<kbd>スペース</kbd>'}</span></button>`}).join('');
   show('bell');
@@ -437,35 +674,55 @@ const KEY={ShiftLeft:0,Space:0,Enter:1,NumpadEnter:1,ShiftRight:1};
 addEventListener('keydown',e=>{
   if(screen==='bell'&&e.code in KEY){e.preventDefault();document.activeElement?.blur();if(!e.repeat)ring(KEY[e.code]);}
   else if(screen==='score'){
-    if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const hit=solo==='all'?CODE.indexOf(e.code):solo&&e.code in KEY?(solo-1)*2+KEY[e.code]:-1;
+    if(hit>=0){e.preventDefault();document.activeElement?.blur();if(!e.repeat)soloRing(hit);}
+    else if(solo&&e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)toggle();}
+    else if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();}
     else if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();jump(e.code==='ArrowRight'?1:-1);}
   }
 });
 addEventListener('keyup',e=>{
   if(screen==='bell'&&e.code in KEY){e.preventDefault();lift(KEY[e.code]);}
-  else if(screen==='score'&&e.code==='Space')e.preventDefault();
+  else if(screen==='score'&&(e.code==='Space'||solo&&e.code in KEY))e.preventDefault();
 });
 addEventListener('blur',()=>{if(screen==='bell'){lift(0);lift(1);}});
 
 /* ===== 先生：曲えらび ===== */
-$('songList').innerHTML=SONGS.map((s,i)=>`<button class="song" data-i="${i}"><span><b>${s.name}</b><small>${s.en}・${s.meter}拍子</small></span>
-  <span class="lv">${['','やさしい','ふつう','むずかしい'][s.lv]}</span><span class="who">${s.need.at(-1)===6?'6人（1〜6番）':'5人（1〜5番）からできる'}</span></button>`).join('');
+let solo=null,soloWant='all',wait=true;   // solo：null＝クラス、'all'＝全部のベル、1〜6＝自分の番号だけ
+const KEYS=['A','S','D','F','G','H','J','K','L','；','：','］'];
+const CODE=['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote','Backslash'];
+const isMine=e=>solo==='all'?!e.har:BELLS[e.b].no===solo;
+function openSongs(asSolo){
+  solo=asSolo?soloWant:null;
+  $('soloPick').hidden=$('soloTips').hidden=!asSolo;$('classTips').hidden=asSolo;
+  $('songs').querySelector('h1').textContent=asSolo?'一人で演奏する曲を選ぶ':'演奏する曲を選ぶ';
+  $('soloSeg').innerHTML=`<button class="btn" data-v="all">全部のベル</button>`+[1,2,3,4,5,6].map(n=>`<button class="btn" data-v="${n}">${n}番</button>`).join('');
+  $('soloSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(soloWant)));
+  $('soloTips').innerHTML=soloWant==='all'?
+    '<p><b>全部のベル：</b>キーボードの A S D F … を ド レ ミ ファ … に見立てて、メロディを一人で鳴らします。和音はこの画面が鳴らします。</p>':
+    `<p><b>${soloWant}番の練習：</b>左手は左Shiftかスペース、右手はEnterか右Shift。ほかの番号はこの画面が鳴らします。</p>`;
+  $('songList').innerHTML=SONGS.map((s,i)=>`<button class="song" data-i="${i}"><svg class="songArt" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#062e31" stroke="#b69a62"/><use href="#tune${i}"/></svg><span><b>${s.name}</b><small>${s.en}・${s.meter}拍子</small></span>
+  <span class="lv">${['','やさしい','ふつう','むずかしい'][s.lv]}</span><span class="who num">${asSolo?`鳴らす音 ${s.mel.filter(n=>n.b>=0).concat(s.har).filter(isMine).length}こ`:s.need.at(-1)===6?'6人（1〜6番）':'5人（1〜5番）からできる'}</span></button>`).join('');
+  show('songs');
+}
+$('soloSeg').onclick=e=>{const b=e.target.closest('button');if(b){soloWant=b.dataset.v==='all'?'all':+b.dataset.v;openSongs(true);}};
 $('songList').onclick=e=>{const b=e.target.closest('.song');if(b)openSong(+b.dataset.i);};
-$('toSongs').onclick=()=>show('songs');
+$('toSongs').onclick=()=>openSongs(false);$('toSolo').onclick=()=>openSongs(true);
 $('songsBack').onclick=()=>show('home');
-$('scoreBack').onclick=()=>{stop();show('songs');};
+$('scoreBack').onclick=()=>{stop();openSongs(solo!==null);};
 
 /* ===== 先生：楽譜 ===== */
 let S,sec=-1,bpm=80,full=true,acc=true,auto=new Set(),pos=0,playing=false,G={};
 const SPK='<svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
 function openSong(i){
-  audio();S=SONGS[i];sec=-1;bpm=S.bpm;auto.clear();pos=-S.pickup;
+  audio();S=SONGS[i];sec=-1;mineEv=[];$('result').hidden=true;bpm=S.bpm;auto.clear();pos=-S.pickup;
   $('secs').innerHTML=`<button class="btn" data-s="-1">全部</button>`+S.secs.map((_,k)=>`<button class="btn num" data-s="${k}" aria-label="練習する所 ${k+1}">${k+1}</button>`).join('');
   show('score');build();ui();
 }
 const range=()=>{const a=sec<0?0:S.secs[sec][0],b=sec<0?S.bars:S.secs[sec][1];
   return [a*S.meter-S.pickup,b*S.meter-(b===S.bars?0:S.pickup)];};
-const events=()=>{const m=S.mel.filter(n=>n.b>=0);return full?m.concat(S.har):m;};
+const events=()=>{const m=S.mel.filter(n=>n.b>=0);return solo==='all'?m:full||solo?m.concat(S.har):m;};
 function build(){
   const H=$('sheet').clientHeight,W=$('view').clientWidth;
   const stH=Math.round(H*.4),laneH=(H-stH)/6,sp=Math.min(stH/11.4,$('labels').clientWidth/7.2),top=sp*2.6;
@@ -515,17 +772,21 @@ function build(){
   }
   // だれが・どちらの手で鳴らすか
   const map=new Map();
-  for(const e of events()){const b=BELLS[e.b],k=e.t+'/'+b.no;const m=map.get(k)||{t:e.t,no:b.no,h:new Set()};m.h.add(b.hand);map.set(k,m);}
+  for(const e of events()){const b=BELLS[e.b],k=e.t+'/'+b.no;const m=map.get(k)||{t:e.t,no:b.no,h:new Set()};m.h.add(b.hand);m.b=e.b;map.set(k,m);}
   for(const m of map.values()){const both=m.h.size>1,l=!both&&m.h.has(0),cy=stH+(m.no-.5)*laneH,w=Math.min(chip,ppb*(S.ppb>1.5?.245:.48)-4);
-    o.push(`<g class="chip p${m.no} ${both?'B':l?'L':'R'}${cls(m.t)}" data-t="${m.t}" transform="translate(${X(m.t)} ${cy})"><rect x="${-w/2}" y="${-chip/2}" width="${w}" height="${chip}" rx="${w*.28}"/><text font-size="${Math.min(w*.62,chip*.56)}" y="1">${both?'両':l?'左':'右'}</text></g>`);}
+    o.push(`<g class="chip p${m.no} ${both?'B':l?'L':'R'}${cls(m.t)}${typeof solo==='number'&&m.no!==solo?' other':''}" data-t="${m.t}" data-k="${m.t}/${m.no}" transform="translate(${X(m.t)} ${cy})"><rect x="${-w/2}" y="${-chip/2}" width="${w}" height="${chip}" rx="${w*.28}"/><text font-size="${Math.min(w*.62,chip*.56)}" y="1">${solo==='all'?KEYS[m.b]:both?'両':l?'左':'右'}</text></g>`);}
   const st=$('strip');st.setAttribute('width',SW);st.setAttribute('height',H);st.innerHTML=o.join('');
   G.marks=[...st.querySelectorAll('.chip')].map(el=>({el,t:+el.dataset.t,on:false}));
+  const els={};for(const el of st.querySelectorAll('.chip'))els[el.dataset.k]=el;
+  const old=mineEv;
+  mineEv=solo?events().filter(e=>isMine(e)&&e.t>=ra-1e-6&&e.t<rb-1e-6).sort((x,y)=>x.t-y.t).map(e=>({t:e.t,b:e.b,el:els[e.t+'/'+BELLS[e.b].no],hit:old.some(o=>o.hit&&o.t===e.t&&o.b===e.b)})):[];
+  mineEv.forEach(paint);
   $('now').style.left=nowX+'px';
   // 左の見出し
-  const used=new Set(events().map(e=>BELLS[e.b].no)),LW=$('labels').clientWidth;
+  const used=new Set(events().filter(e=>!solo||isMine(e)).map(e=>BELLS[e.b].no)),LW=$('labels').clientWidth;
   $('labels').innerHTML=`<svg height="${stH}" width="${LW}" aria-hidden="true">${lines(LW-sp*7,LW)}${g('gClef',LW-sp*6.6,top+3*sp)}
     <text x="${LW-sp*1.9}" y="${top+sp*1.92}" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="${sp*2.7}" fill="var(--paper-ink)">${S.meter}</text><text x="${LW-sp*1.9}" y="${top+sp*3.92}" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="${sp*2.7}" fill="var(--paper-ink)">4</text></svg>`+
-    [1,2,3,4,5,6].map(n=>{const [l,r]=BELLS.slice(n*2-2,n*2);return `<button class="lab p${n}${used.has(n)?'':' rest'}" data-n="${n}" style="height:${laneH}px" title="この番号を画面が代わりに鳴らす" aria-label="${n}番を画面が代わりに鳴らす"><span class="badge">${n}</span><span class="bells"><span><i>左</i>${l.name}</span><span><i>右</i>${r.name}</span></span>${SPK}</button>`}).join('');
+    [1,2,3,4,5,6].map(n=>{const [l,r]=BELLS.slice(n*2-2,n*2);return `<button class="lab p${n}${used.has(n)?'':' rest'}" data-n="${n}" style="height:${laneH}px" ${solo==='all'?'disabled':solo?`title="${n}番に持ちかえる" aria-label="${n}番に持ちかえる"`:`title="この番号を画面が代わりに鳴らす" aria-label="${n}番を画面が代わりに鳴らす"`}><span class="badge">${n}</span><span class="bells"><span><i>${solo==='all'?KEYS[l.i]:solo===n?'左Shift':'左'}</i>${l.name}</span><span><i>${solo==='all'?KEYS[r.i]:solo===n?'Enter':'右'}</i>${r.name}</span></span>${solo?'':SPK}</button>`}).join('');
   // 電飾：1小節で1つ灯る
   lights($('garland'),S.bars);
   G.bulbs=[...$('garland').querySelectorAll('circle')];
@@ -542,7 +803,9 @@ function ui(){
   $('tempo').textContent='♩＝'+bpm;
   $('mMel').setAttribute('aria-pressed',!full);$('mAll').setAttribute('aria-pressed',full);
   $('acc').setAttribute('aria-pressed',acc);$('demo').setAttribute('aria-pressed',auto.size===6);
-  $('labels').querySelectorAll('.lab').forEach(b=>b.setAttribute('aria-pressed',auto.has(+b.dataset.n)));
+  $('labels').querySelectorAll('.lab').forEach(b=>b.setAttribute('aria-pressed',solo?solo===+b.dataset.n:auto.has(+b.dataset.n)));
+  $('waitSeg').hidden=!solo;$('partSeg').hidden=$('demo').hidden=!!solo;$('acc').hidden=!!solo&&wait;
+  $('wOn').setAttribute('aria-pressed',wait);$('wOff').setAttribute('aria-pressed',!wait);$('play').title=solo?'↑キーでも、スタート／とめる':'スペースキーでも、スタート／とめる';tally();
   $('play').innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>とめる':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>スタート';
 }
 function draw(){
@@ -568,10 +831,13 @@ function plan(a,b){ // a〜b拍のあいだの全イベント
 function begin(a){
   const [ra,rb]=range();from=a;queue=plan(a,rb);next=0;G.endB=rb;
   aB=Math.min(queue[0].t,a);aT=ctx.currentTime+.15;
+  for(const m of mineEv)if(m.t>=a-1e-6||a<=ra+1e-6){m.hit=false;paint(m);}
+  if(solo&&wait){queue=queue.filter(e=>e.kind==='bell');pos=a-1;lastF=0;}
+  tally();
 }
 function start(){
   audio();hush();
-  const [ra,rb]=range();
+  const [ra,rb]=range();$('result').hidden=true;
   let a=ra;
   if(pos>ra+S.meter-.01&&pos<rb-.05)a=Math.floor((pos+S.pickup+1e-6)/S.meter)*S.meter-S.pickup;
   playing=true;begin(a);clearInterval(timer);timer=setInterval(pump,25);pump();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);ui();
@@ -579,11 +845,12 @@ function start(){
 function stop(){playing=false;clearInterval(timer);cancelAnimationFrame(raf);$('count').textContent='';hush();if(S&&G.marks){pos=Math.max(range()[0],Math.min(pos,range()[1]));draw();ui();}}
 function toggle(){playing?stop():start();}
 function pump(){
+  if(solo&&wait)return;
   const lim=ctx.currentTime+.14;
   while(next<queue.length&&timeAt(queue[next].t)<lim){
     const e=queue[next++],t=Math.max(ctx.currentTime,timeAt(e.t)),sec1=60/bpm;
     if(e.kind==='count'){if(e.show||acc)tone(e.v===1?96:91,t,.09,.22,'triangle');}
-    else if(e.kind==='bell'){if(auto.has(BELLS[e.b].no)&&(full||!e.har))sound(bufs[e.b],t,e.g*.8);}
+    else if(e.kind==='bell'){if(solo?!isMine(e):auto.has(BELLS[e.b].no)&&(full||!e.har))sound(bufs[e.b],t,e.g*.8);}
     else if(acc){const [b,ch]=BASS[e.c];
       if(e.k===0)tone(b,t,sec1*1.8,.3,'triangle');else if(S.meter===4&&e.k===2)tone(b+(b>45?-5:7),t,sec1*1.6,.24,'triangle');
       if(e.k%2||S.meter===3&&e.k)for(const m of ch)tone(m,t,sec1*.9,.05,'triangle');
@@ -592,16 +859,47 @@ function pump(){
 }
 function frame(){
   if(!playing)return;
-  const lat=Math.min(.3,ctx.outputLatency||ctx.baseLatency||0);
-  pos=beatAt(ctx.currentTime-lat);
+  if(solo&&wait)waitStep();else pos=heard();
   const c=queue.filter(e=>e.kind==='count'&&e.show&&pos>=e.t&&pos<e.t+1).at(-1);
   const txt=c&&pos<from-.05?c.v:'';if($('count').textContent!==String(txt))$('count').textContent=txt;
   if(pos>=G.endB){
     if(sec>=0){begin(range()[0]);} // 選んだ所は、数え直してくり返す
-    else if(pos>=G.endB+1.5){pos=range()[0];playing=false;clearInterval(timer);draw();ui();return;}
+    else if(pos>=G.endB+1.5){pos=range()[0];playing=false;clearInterval(timer);draw();ui();if(solo)finish();return;}
   }
   draw();raf=requestAnimationFrame(frame);
 }
+const heard=()=>beatAt(ctx.currentTime-Math.min(.3,ctx.outputLatency||ctx.baseLatency||0));
+/* ===== 一人で演奏 ===== */
+let mineEv=[],lastF=0;
+function paint(m){const all=mineEv.filter(x=>x.el===m.el);m.el.classList.toggle('good',all.every(x=>x.hit));}
+function tally(){const el=$('tally');el.hidden=!solo;if(solo)el.textContent=`${mineEv.filter(m=>m.hit).length} / ${mineEv.length}こ`;}
+/* 待ってくれる：次に鳴らす音まで進んだら、正しいベルが鳴るまで止まる。画面の和音は、鳴らした瞬間にいっしょに鳴る */
+function waitStep(){
+  const now=performance.now(),dt=lastF?Math.min(.1,(now-lastF)/1000):0;lastF=now;
+  const want=mineEv.find(m=>!m.hit&&m.t>=from-1e-6);
+  pos+=dt*bpm/60;if(want&&pos>want.t)pos=want.t;
+  while(next<queue.length&&queue[next].t<pos-1e-6){const e=queue[next++];if(!isMine(e))sound(bufs[e.b],0,e.g*.8);}
+}
+function soloRing(b){
+  audio();sound(bufs[b],0,1);
+  if(!playing)return;
+  let m;
+  if(wait){const want=mineEv.find(x=>!x.hit&&x.t>=from-1e-6);
+    m=want&&mineEv.find(x=>!x.hit&&x.b===b&&Math.abs(x.t-want.t)<1e-6&&pos>=x.t-.5);}
+  else{const p=heard(),w=.2*bpm/60;                     // 前後0.2秒までを「合った」とする
+    m=mineEv.filter(x=>!x.hit&&x.b===b&&Math.abs(x.t-p)<=w).sort((x,y)=>Math.abs(x.t-p)-Math.abs(y.t-p))[0];}
+  if(m){m.hit=true;paint(m);tally();}
+}
+function finish(){
+  const n=mineEv.filter(m=>m.hit).length,all=mineEv.length;
+  $('result').innerHTML=`<div><svg class="crest" viewBox="-230 -52 460 102" aria-hidden="true"><use href="#finial"/></svg><p>${S.name}</p><p><strong class="num">${wait?'最後まで演奏できた':`${n} / ${all}こ`}</strong>${wait?'次は「止まらず」で、伴奏に合わせてみよう。':n===all?'全部、合わせて鳴らせた。':'合わせて鳴らせた音の数。速さを下げると合わせやすくなる。'}</p>
+    <div class="seg"><button class="btn" id="rClose">楽譜にもどる</button><button class="btn" id="rNext">${wait?'止まらずに演奏する':'もう一度演奏する'}</button></div></div>`;
+  $('result').hidden=false;
+  $('rClose').onclick=()=>$('result').hidden=true;
+  $('rNext').onclick=()=>{wait=false;pos=range()[0];start();};
+}
+const setWait=v=>{stop();wait=v;$('result').hidden=true;ui();};
+$('wOn').onclick=()=>setWait(true);$('wOff').onclick=()=>setWait(false);
 function jump(d){
   if(!S)return;const was=playing;if(was)stop();
   const [ra,rb]=range(),k=Math.floor((pos+S.pickup+1e-6)/S.meter)+d;
@@ -614,14 +912,14 @@ $('slower').onclick=()=>setBpm(bpm-4);$('faster').onclick=()=>setBpm(bpm+4);
 $('mMel').onclick=()=>{full=false;build();ui();};$('mAll').onclick=()=>{full=true;build();ui();};
 $('acc').onclick=()=>{acc=!acc;ui();};
 $('demo').onclick=()=>{auto=auto.size===6?new Set():new Set([1,2,3,4,5,6]);ui();if(auto.size&&!playing)start();};
-$('labels').onclick=e=>{const b=e.target.closest('.lab');if(!b)return;const n=+b.dataset.n;auto.has(n)?auto.delete(n):auto.add(n);ui();};
+$('labels').onclick=e=>{const b=e.target.closest('.lab');if(!b)return;const n=+b.dataset.n;if(solo){stop();solo=soloWant=n;mineEv=[];$('result').hidden=true;build();ui();return;}auto.has(n)?auto.delete(n):auto.add(n);ui();};
 /* 止まっているときは楽譜を左右に引っぱって見られる */
 let drag=null;
 $('view').addEventListener('pointerdown',e=>{if(playing)return;drag={x:e.clientX,p:pos};$('view').setPointerCapture(e.pointerId);});
 $('view').addEventListener('pointermove',e=>{if(!drag)return;const [a,b]=range();pos=Math.max(a,Math.min(b-1,drag.p-(e.clientX-drag.x)/G.ppb));draw();});
 for(const v of ['pointerup','pointercancel'])$('view').addEventListener(v,()=>drag=null);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(screen==='score'){build();ui();}else if(screen==='home')homeLights();},120);});
-show(location.hash==='#score'?'songs':'home');
+location.hash==='#score'?openSongs(false):location.hash==='#solo'?openSongs(true):show('home');
 </script>
 </body>
 </html>
